@@ -1,0 +1,344 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Roshan Raj Paudel - Lucky Draw personal profile website." />
+  <title>Roshan Raj Paudel | Lucky Drawer</title>
+  <style>
+    :root{
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --text:#172033;
+      --muted:#667085;
+      --line:#e8ecf3;
+      --primary:#5b4bdb;
+      --primary-dark:#4537b7;
+      --soft:#eeecff;
+      --shadow:0 14px 40px rgba(24,32,56,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1080px,92%);margin:auto}
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(232,236,243,.9);
+    }
+    nav{
+      min-height:72px;display:flex;align-items:center;justify-content:space-between;
+      gap:20px;
+    }
+    .brand{font-weight:800;letter-spacing:-.5px}
+    .brand span{color:var(--primary)}
+    .nav-links{display:flex;gap:24px;list-style:none}
+    .nav-links a{font-size:14px;color:var(--muted);font-weight:600}
+    .nav-links a:hover{color:var(--primary)}
+    .menu-btn{display:none;border:0;background:var(--soft);padding:10px 13px;border-radius:12px;cursor:pointer}
+    
+    .hero{
+      padding:88px 0 70px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(91,75,219,.12), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(48,185,170,.09), transparent 28%);
+    }
+    .hero-grid{
+      display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:60px;
+    }
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--soft);color:var(--primary);
+      padding:7px 13px;border-radius:999px;font-size:13px;font-weight:800;
+      margin-bottom:18px;
+    }
+    .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--primary)}
+    h1{font-size:clamp(42px,6vw,70px);line-height:1.04;letter-spacing:-2.8px;margin-bottom:18px}
+    h1 span{color:var(--primary)}
+    .hero p{color:var(--muted);max-width:650px;font-size:17px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 18px;border-radius:13px;font-weight:750;font-size:14px;
+      border:1px solid var(--line);transition:.2s;cursor:pointer;
+    }
+    .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+    .btn-light{background:#fff}
+    .btn-light:hover{border-color:var(--primary);color:var(--primary)}
+    .profile-wrap{display:flex;justify-content:center}
+    .profile-card{
+      width:min(340px,100%);background:var(--card);border:1px solid var(--line);
+      padding:22px;border-radius:28px;box-shadow:var(--shadow);text-align:center;
+    }
+    .profile-card img{
+      width:230px;height:230px;object-fit:cover;border-radius:50%;
+      border:7px solid var(--soft);display:block;margin:0 auto 18px;
+    }
+    .profile-card h2{font-size:25px}
+    .profile-card p{color:var(--muted);font-size:14px;margin-top:4px}
+    
+    section{padding:80px 0}
+    .section-head{max-width:680px;margin-bottom:34px}
+    .section-head .label{
+      color:var(--primary);font-size:12px;font-weight:900;letter-spacing:1.5px;
+      text-transform:uppercase;margin-bottom:8px;
+    }
+    .section-head h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.5px;line-height:1.15}
+    .section-head p{color:var(--muted);margin-top:10px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:30px;box-shadow:0 8px 30px rgba(24,32,56,.04);
+    }
+    .card h3{font-size:21px;margin-bottom:10px}
+    .card p{color:var(--muted)}
+    .quote{border-left:4px solid var(--primary);background:var(--soft)}
+    .quote p{color:var(--text);font-weight:700;font-size:18px}
+    
+    .values{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    }
+    .value{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:21px;
+      transition:.2s;
+    }
+    .value:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .value .icon{
+      width:38px;height:38px;display:grid;place-items:center;background:var(--soft);
+      color:var(--primary);border-radius:11px;margin-bottom:12px;font-weight:900;
+    }
+    .value h3{font-size:16px}
+    .value p{font-size:13px;color:var(--muted);margin-top:4px}
+    
+    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .service{
+      background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;
+    }
+    .service strong{display:block;margin-bottom:7px}
+    .service p{font-size:13px;color:var(--muted)}
+    
+    .contact{
+      background:#151a2b;color:#fff;border-radius:30px;padding:42px;
+      display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+    }
+    .contact p{color:#b9bfd0;margin-top:8px}
+    .contact-list{display:grid;gap:12px}
+    .contact-item{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      padding:14px 16px;border-radius:14px;
+    }
+    .contact-item small{display:block;color:#9fa7bc;margin-bottom:2px}
+    .contact-item a:hover{color:#bdb6ff}
+    
+    footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+    .top{color:var(--primary);font-weight:800}
+    
+    @media(max-width:800px){
+      .nav-links{
+        display:none;position:absolute;left:4%;right:4%;top:68px;background:#fff;
+        border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow);
+        flex-direction:column;gap:13px;
+      }
+      .nav-links.show{display:flex}
+      .menu-btn{display:block}
+      .hero-grid,.about-grid,.contact{grid-template-columns:1fr}
+      .hero{text-align:center;padding-top:62px}
+      .hero p{margin:auto}
+      .buttons{justify-content:center}
+      .values{grid-template-columns:1fr 1fr}
+      .service-grid{grid-template-columns:1fr 1fr}
+      .contact{padding:30px}
+    }
+    @media(max-width:500px){
+      h1{letter-spacing:-1.8px}
+      .values,.service-grid{grid-template-columns:1fr}
+      section{padding:62px 0}
+      .profile-card img{width:190px;height:190px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="brand">Roshan <span>Raj Paudel</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#values">Values</a></li>
+        <li><a href="#service">Service</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Lucky Drawer • Nepal</div>
+        <h1>Hi, I'm <span>Roshan</span> Raj Paudel.</h1>
+        <p>
+          An ambitious and growth-oriented individual passionate about business,
+          digital marketing, entrepreneurship, personal development and creating
+          valuable opportunities through lucky draw campaigns.
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#service">Explore My Service</a>
+          <a class="btn btn-light" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="profile-wrap">
+        <div class="profile-card">
+          <img src="image.png" alt="Roshan Raj Paudel profile picture"
+               onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22230%22 height=%22230%22 viewBox=%220 0 230 230%22%3E%3Crect width=%22230%22 height=%22230%22 fill=%22%23eeecff%22/%3E%3Ctext x=%2250%25%22 y=%2252%25%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 font-family=%22Arial%22 font-size=%2270%22 fill=%22%235b4bdb%22%3ERP%3C/text%3E%3C/svg%3E';" />
+          <h2>Roshan Raj Paudel</h2>
+          <p>Lucky Drawer • Kailali, Nepal</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">About Me</div>
+        <h2>Building ideas with purpose and consistency.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>
+            I'm Roshan Paudel — an ambitious and growth-oriented individual
+            passionate about business, digital marketing, entrepreneurship,
+            and personal development.
+          </p>
+        </div>
+        <div class="card">
+          <h3>My Vision</h3>
+          <p>
+            To build a strong personal brand around lucky draw activities,
+            create valuable opportunities and creativity, and become a
+            successful entrepreneur through knowledge, consistency, innovation,
+            and hard work.
+          </p>
+        </div>
+        <div class="card quote">
+          <h3>What I Believe</h3>
+          <p>“Dreams become goals when you take action, and goals become reality when you stay consistent.”</p>
+        </div>
+        <div class="card">
+          <h3>My Approach</h3>
+          <p>
+            I focus on clear communication, customer support, creative
+            promotional ideas, and transparent campaign updates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">Core Values</div>
+        <h2>Principles that guide my work.</h2>
+      </div>
+      <div class="values">
+        <div class="value"><div class="icon">T</div><h3>Transparent</h3><p>Clear and open communication.</p></div>
+        <div class="value"><div class="icon">✓</div><h3>Truth-Driven</h3><p>Honesty comes first.</p></div>
+        <div class="value"><div class="icon">C</div><h3>Collaborative</h3><p>Better ideas grow together.</p></div>
+        <div class="value"><div class="icon">U</div><h3>Unpretentious</h3><p>Simple, genuine and approachable.</p></div>
+        <div class="value"><div class="icon">A</div><h3>Audacious</h3><p>Ready to think bigger and act boldly.</p></div>
+        <div class="value"><div class="icon">G</div><h3>Growth-Oriented</h3><p>Always learning and improving.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">My Service</div>
+        <h2>Simple, clear and customer-focused.</h2>
+        <p>Support and campaign services designed to make the lucky draw experience easy to understand and follow.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service"><strong>Easy Entry System</strong><p>A simple process for participating in campaigns.</p></div>
+        <div class="service"><strong>Promotional Campaigns</strong><p>Creative campaigns designed to reach more people.</p></div>
+        <div class="service"><strong>Winner Updates</strong><p>Clear updates about campaign winners.</p></div>
+        <div class="service"><strong>Customer Support & Guidance</strong><p>Friendly guidance and support when you need it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <div class="section-head" style="margin-bottom:0">
+            <div class="label" style="color:#bdb6ff">Contact</div>
+            <h2>Let's connect.</h2>
+            <p>For questions, campaign information, or general inquiries, feel free to reach out.</p>
+          </div>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <small>Facebook</small>
+            <a href="https://facebook.com/roshal.paudel" target="_blank" rel="noopener">facebook.com/roshal.paudel</a>
+          </div>
+          <div class="contact-item">
+            <small>WhatsApp</small>
+            <a href="https://wa.me/9779748257088" target="_blank" rel="noopener">+977 9748257088</a>
+          </div>
+          <div class="contact-item">
+            <small>Email</small>
+            <a href="mailto:roshanpaudel444g@gmail.com">roshanpaudel444g@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Roshan Raj Paudel · Lucky Drawer · <a class="top" href="#home">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => navLinks.classList.remove("show"));
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+'''
+
+path = Path("/mnt/data/roshan_personal_website.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path}")
